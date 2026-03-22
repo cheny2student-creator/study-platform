@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+
+<head>
+
+<meta charset="utf-8">
+
+<title>在线学习平台</title>
+
+<style>
+
+*{margin:0;padding:0;box-sizing:border-box;font-family:"Microsoft YaHei",sans-serif}
+
+body{background:#f0f2f5}
+
+.header{background:#206ed2;color:#fff;padding:16px 20px;text-align:center;font-size:18px;font-weight:500}
+
+.container{max-width:800px;margin:40px auto;background:#fff;border-radius:12px;box-shadow:0 2px 15px rgba(0,0,0,.06);padding:40px}
+
+h2{font-size:22px;color:#333;margin-bottom:10px}
+
+.desc{color:#666;margin-bottom:30px;line-height:1.6}
+
+.search-box{display:flex;gap:12px;margin-bottom:20px}
+
+#url{flex:1;height:44px;padding:0 16px;border:1px solid #ddd;border-radius:8px;font-size:15px;outline:none}
+
+#url:focus{border-color:#206ed2}
+
+.btn{height:44px;padding:0 24px;background:#206ed2;color:#fff;border:none;border-radius:8px;font-size:15px;cursor:pointer}
+
+.btn:hover{background:#1a5bb5}
+
+.tip{font-size:13px;color:#999}
+
+.lesson{margin-top:40px}
+
+.lesson h3{font-size:16px;color:#333;margin-bottom:15px}
+
+.item{padding:12px 0;border-bottom:1px solid #f0f0f0;color:#555}
+
+.footer{text-align:center;margin-top:50px;color:#aaa;font-size:12px}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="header">校园综合学习服务平台</div>
+
+<div class="container">
+
+<h2>资源访问入口</h2>
+
+<p class="desc">为方便课程学习、资料查阅、文献检索，可在此输入外部资源地址进行访问。请合理使用网络资源。</p>
+
+<div class="search-box">
+
+<input type="text" id="url" placeholder="请输入网址（https://...）">
+
+<button class="btn" onclick="openUrl()">进入访问</button>
+
+</div>
+
+<p class="tip">提示：支持国内外教育资源、公开文献、学习网站等</p>
+
+<div class="lesson">
+
+<h3>推荐学习内容</h3>
+
+<div class="item">通识教育 · 综合素养课程</div>
+
+<div class="item">学术文献 · 外文资料检索</div>
+
+<div class="item">公开课 · 在线课程学习</div>
+
+<div class="item">职业技能 · 拓展学习资源</div>
+
+</div>
+
+</div>
+
+<div class="footer">校园网络中心 · 学习服务专用</div>
+
+<script>
+
+function openUrl(){
+
+let u=document.getElementById('url').value.trim();
+
+if(!u)return alert("请输入网址");
+
+if(!/^https?:\/\//i.test(u))u="https://"+u;
+
+window.open(u,"_blank");
+
+}
+
+document.getElementById('url').addEventListener('keydown',e=>{
+
+if(e.key==='Enter')openUrl()
+
+})
+
+</script>
+
+</body>
+
+</html>
